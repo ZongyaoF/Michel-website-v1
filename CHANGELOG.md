@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.0.0
+
+- Add independent email accounts using Supabase Auth, verification emails and password recovery.
+- Store private workout records, custom exercises and day-label preferences per authenticated account.
+- Enforce row-level database access and explicit owner checks on save operations.
+- Add revision conflict detection, cloud-save status, safe account switching and local-data backup import.
+- Vendor the official Supabase client at 2.120.0 and add a restrictive browser content policy.
+- Preserve v1 source archives; no personal training records are stored in GitHub.
+
 ## v1.3.0
 
 - Soften calendar colors to pastel green, pastel red and light neutral gray, with dark date text.

@@ -1,47 +1,40 @@
 # workout — by Michel
 
-A minimal, responsive strength-training journal. Default language: English, with a persistent Chinese toggle. The English headline is **Keep showing up.**; the Chinese headline is **坚持**.
+A private, bilingual workout journal with independent email accounts.
+
+**Website:** https://zongyaof.github.io/Michel-website-v1/
+
+Registration uses email verification. Training records and custom exercises are stored privately under each account; other users cannot access them. Sign in on another device to load your records. English is the default, with a Chinese language toggle.
 
 ## Features
 
-- Record exercises, individual set weights (kg), repetitions and dates.
-- 128 bilingual exercises across chest, shoulders, back, legs, glutes, arms and core.
-- Search and filter the library; tap a card for an animated detail sheet.
-- Persistent custom exercises with an optional Chinese name and muscle group.
-- Weekly, monthly and yearly training calendars; select a date for its session details.
-- Green: recorded training; red: past/current date with no training; light gray: future date. A training day needs at least one set with positive repetitions.
-- Optional workout day labels (Chest day, Glutes day, Mixed day) with a persistent on/off switch. A primary group must account for more than half the sets with positive repetitions; unknown movements use a generic label.
-- 16 glute-focused movements, including hip thrusts, glute bridges, kickbacks and abduction.
-- Training-day / set / volume totals.
-- JSON backup import/export compatible with v1.0.0.
-- Desktop and mobile layouts; reduced-motion preference respected.
-- Michel signature wordmark, monochrome surfaces and blue accents.
+- 128 exercises, including a dedicated Glutes category and custom exercises.
+- Per-date exercises, set weights in kg, repetitions, history and volume totals.
+- Weekly, monthly and yearly calendars in soft green, red and gray.
+- Optional Chest day / Glutes day / Mixed day labels.
+- Email signup, login, confirmation and password recovery.
+- Private cloud records, revision conflict protection and backup import/export.
 
-## Run locally
+## Data and privacy
 
-No build or dependencies required:
+The browser contains only a public Supabase publishable key. Database row-level security restricts records to the authenticated user. The SMTP credential is stored in Supabase and is not included in this repository.
 
-```sh
-python3 -m http.server 8000
-```
+Records from the original local-storage website do not transfer automatically. Export a JSON backup there, then sign in here and import it. Use Export backup before refreshing if a network or device conflict prevents saving.
 
-Open http://localhost:8000 in a modern Safari, Chrome, Edge or Firefox browser. The website is browser-based and does not require a macOS or Windows application.
+## Source and versions
 
-## Data
-
-Custom exercises are saved under `workout-custom-exercises` and included in JSON backups. Records are saved in the browser's localStorage under `lift-journal-v1`; language preference uses `lift-journal-lang`. Existing v1.0.0 exercise indices remain unchanged. Export backups regularly. Data does not sync automatically across devices or origins, and browser storage deletion removes local records. For bodyweight exercises, use 0 kg for additional load. Volume is external weight × repetitions, not a measure of all exercise effort.
-
-Deploying this source on a new domain does not move existing browser data. Export from the old site and import into the new site.
-
-## Versions
-
-- Root HTML, CSS and JavaScript files: current v1.3.0 application.
-- `workout-source-v1.3.0.zip`: complete structured source, including frozen snapshots under `versions/` for v1.0.0, v1.1.0 and v1.2.0.
-- `workout-history.bundle`: complete portable Git history and tags v1.0.0–v1.3.0; clone with `git clone workout-history.bundle workout-history`.
+- Root HTML/CSS/JavaScript: v2.0.0 independent email account client.
+- `workout-source-v2.0.0.zip`: complete source, database migration and test scripts.
+- `workout-source-v1.3.0.zip`: earlier browser-local release, including frozen v1.0.0–v1.2.0 snapshots.
+- `workout-history.bundle`: portable earlier Git commit history and tags v1.0.0–v1.3.0.
 - `CHANGELOG.md`: release notes.
 
-Historical HTML/CSS/JS snapshots contain application code only; no personal training records are included.
+## Local development
 
-## Live site
+Run `python3 -m http.server 8000` from a downloaded copy of the repository. The localhost URL only works on the computer running this server. Configure an allowed local auth redirect in your own Supabase project when testing email links. Database setup and verification instructions are inside the v2.0.0 source archive.
 
-https://lianji-workout-journal.ggbond3107.chatgpt.site
+## Verification
+
+Live database tests passed for two-account read/write isolation, anonymous denial and stale-revision protection. The frontend harness covers account switches, logout clearing, failed-script retry and save conflict handling. Email delivery and the deployed website are verified separately during launch.
+
+Official Supabase JS 2.120.0 is vendored with its MIT license in `SUPABASE-LICENSE.txt`.
